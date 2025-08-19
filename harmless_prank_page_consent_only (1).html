@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Hacking Phone Yuo motherfucker 😂</title>
+  <style>
+    body { margin:0; font-family:sans-serif; background:#0f172a; color:#fff; overflow:hidden; }
+    .popup {
+      position: fixed;
+      background: #111827;
+      color: #f1f5f9;
+      border: 2px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      font-size: 14px;
+      z-index: 9999;
+      width: min(80vw, 280px);
+      animation: slideUp .35s ease-out;
+      cursor: pointer;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity:0; }
+      to { transform: translateY(0); opacity:1; }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const messages = [
+      "⚠️ Phone breached! Uploading memes to NASA 🚀",
+      "🔒 Encrypting your cat pictures...",
+      "😂 Installing TikTok Pro Hacker Edition...",
+      "👾 Virus.exe running on Android 🤖",
+      "📡 Connecting to FBI HQ...",
+      "💾 Stealing battery power (now 900%)",
+      "🔥 Phone overheating, send ice cream!",
+      "🐱 Cat hackers gained access!",
+      "⚡ Charging your brain with WiFi!",
+      "💣 BOOM! Just kidding 😂"
+    ];
+
+    function rand(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+
+    function spawnPopup(){
+      const node = document.createElement('div');
+      node.className='popup';
+      node.textContent=messages[rand(0,messages.length-1)];
+      document.body.appendChild(node);
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const w = node.offsetWidth, h = node.offsetHeight;
+      node.style.left=rand(8,vw-w-8)+'px';
+      node.style.top=rand(8,vh-h-8)+'px';
+      // auto remove after short delay to keep spawning
+      setTimeout(()=> node.remove(), 3000);
+      // optional wiggle effect
+      setInterval(()=>{
+        node.style.transform=`translate(${rand(-5,5)}px,${rand(-5,5)}px)`;
+      },200);
+      return node;
+    }
+
+    function startPrank(){
+      setInterval(spawnPopup, 400); // new popup every 0.4s for chaos
+    }
+
+    // auto-start when page loads
+    window.onload = startPrank;
+  </script>
+</body>
+</html>
